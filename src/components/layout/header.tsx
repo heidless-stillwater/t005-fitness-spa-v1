@@ -31,12 +31,12 @@ export default function Header() {
     <header
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-300",
-        isScrolled ? "bg-card shadow-md" : "bg-transparent"
+        isScrolled ? "bg-card shadow-md" : "bg-black/50 backdrop-blur-sm"
       )}
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="#home" className="flex items-center gap-2" prefetch={false}>
-          <Logo className={cn("h-8 w-8", isScrolled ? "text-primary" : "text-white")} />
+          <Logo className={cn("h-8 w-8 text-primary")} />
           <span className={cn("text-2xl font-bold font-headline", isScrolled ? "text-foreground" : "text-white")}>
             Elevate Fitness
           </span>
@@ -58,14 +58,14 @@ export default function Header() {
             <Phone className="h-4 w-4" />
             1234 567 890
           </a>
-          <Button asChild>
+          <Button asChild variant="secondary">
             <Link href="#contact">Start Here</Link>
           </Button>
         </div>
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="md:hidden">
-              <Menu className={cn("h-6 w-6", isScrolled ? "text-foreground" : "text-white")} />
+            <Button variant="ghost" size="icon" className="md:hidden text-white hover:text-white/80">
+              <Menu className={cn("h-6 w-6")} />
               <span className="sr-only">Toggle navigation menu</span>
             </Button>
           </SheetTrigger>
@@ -93,7 +93,7 @@ export default function Header() {
                     <Phone className="h-4 w-4" />
                     1234 567 890
                 </a>
-                <Button asChild>
+                <Button asChild variant="secondary">
                     <SheetClose asChild>
                         <Link href="#contact">Start Here</Link>
                     </SheetClose>

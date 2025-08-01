@@ -23,7 +23,7 @@ export default function HeroSection() {
           Achieve your peak potential with personalized coaching designed to deliver real, lasting results.
         </p>
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground text-lg px-8 py-6">
+          <Button asChild size="lg" variant="secondary" className="text-lg px-8 py-6">
             <Link href="#contact">Book Consultation</Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black bg-transparent text-lg px-8 py-6">

@@ -73,7 +73,7 @@ export default function AiProTipsSection() {
     <section id="ai-tips" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center space-y-3 mb-12 max-w-3xl mx-auto">
-          <span className="text-sm font-semibold uppercase tracking-wider text-primary">AI Pro Tips</span>
+          <span className="text-sm font-semibold uppercase tracking-wider text-accent">AI Pro Tips</span>
           <h2 className="text-4xl md:text-5xl font-bold font-headline">Get Personalized Fitness Tips</h2>
           <p className="text-lg text-muted-foreground">
             Use our AI-powered tool to get instant, personalized recommendations for your fitness journey.
@@ -132,7 +132,7 @@ export default function AiProTipsSection() {
                   )}
                 />
                 <div className="md:col-span-2 text-center">
-                  <Button type="submit" size="lg" disabled={isSubmitting}>
+                  <Button type="submit" size="lg" disabled={isSubmitting} variant="secondary">
                     {isSubmitting ? "Generating..." : "Get My Tips"}
                   </Button>
                 </div>

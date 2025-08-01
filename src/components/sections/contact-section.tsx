@@ -47,7 +47,7 @@ export default function ContactSection() {
     <section id="contact" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center space-y-3 mb-12">
-          <span className="text-sm font-semibold uppercase tracking-wider text-primary">Contact Us</span>
+          <span className="text-sm font-semibold uppercase tracking-wider text-accent">Contact Us</span>
           <h2 className="text-4xl md:text-5xl font-bold font-headline">Get In Touch</h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Have questions or ready to start? Reach out to us! We'll get back to you within 24 hours.
@@ -78,7 +78,7 @@ export default function ContactSection() {
                   <FormField control={form.control} name="message" render={({ field }) => (
                     <FormItem><FormLabel>Message</FormLabel><FormControl><Textarea placeholder="Your message..." {...field} /></FormControl><FormMessage /></FormItem>
                   )} />
-                  <Button type="submit" className="w-full" size="lg" disabled={form.formState.isSubmitting}>
+                  <Button type="submit" className="w-full" size="lg" disabled={form.formState.isSubmitting} variant="secondary">
                     {form.formState.isSubmitting ? "Sending..." : "Send Message"}
                   </Button>
                 </form>
@@ -89,14 +89,14 @@ export default function ContactSection() {
             <div className="space-y-4">
                 <h3 className="text-3xl font-bold font-headline">Contact Information</h3>
                  <div className="space-y-4 text-lg">
-                    <a href="tel:1234567890" className="flex items-center gap-4 hover:text-primary"><Phone className="h-6 w-6 text-primary" /><span>1234 567 890</span></a>
-                    <a href="mailto:test@test.com" className="flex items-center gap-4 hover:text-primary"><Mail className="h-6 w-6 text-primary" /><span>test@test.com</span></a>
-                    <div className="flex items-start gap-4"><MapPin className="h-6 w-6 text-primary mt-1" /><span>Woodberry Down, London N4 2TG</span></div>
+                    <a href="tel:1234567890" className="flex items-center gap-4 hover:text-accent"><Phone className="h-6 w-6 text-accent" /><span>1234 567 890</span></a>
+                    <a href="mailto:test@test.com" className="flex items-center gap-4 hover:text-accent"><Mail className="h-6 w-6 text-accent" /><span>test@test.com</span></a>
+                    <div className="flex items-start gap-4"><MapPin className="h-6 w-6 text-accent mt-1" /><span>Woodberry Down, London N4 2TG</span></div>
                 </div>
             </div>
              <div className="space-y-4">
                 <h3 className="text-3xl font-bold font-headline">Business Hours</h3>
-                 <div className="flex items-center gap-4 text-lg"><Clock className="h-6 w-6 text-primary" />
+                 <div className="flex items-center gap-4 text-lg"><Clock className="h-6 w-6 text-accent" />
                     <div>
                         <p>Monday - Friday: 6:00 AM - 9:00 PM</p>
                         <p>Saturday: 8:00 AM - 5:00 PM</p>
