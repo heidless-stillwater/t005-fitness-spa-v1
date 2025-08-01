@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PersonalizedFitnessTipsInput, PersonalizedFitnessTipsOutput, personalizedFitnessTips } from "@/ai/flows/personalized-fitness-tips";
@@ -56,7 +56,7 @@ function LoadingSkeleton() {
 }
 
 export default function AiProTipsSection() {
-  const [state, formAction] = useFormState(getAITipsAction, { data: null, error: null });
+  const [state, formAction] = useActionState(getAITipsAction, { data: null, error: null });
 
   const form = useForm<PersonalizedFitnessTipsInput>({
     resolver: zodResolver(personalizedFitnessTips.inputSchema),
