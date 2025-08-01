@@ -79,3 +79,71 @@
     scroll-behavior: smooth;
   }
 }
+
+.theme-rose {
+  --primary: 346.8 90.2% 49.8%;
+}
+
+.theme-pink {
+  --primary: 340.3 82.5% 59.4%;
+}
+
+.theme-fuchsia {
+  --primary: 321.4 81.1% 56.7%;
+}
+
+.theme-purple {
+  --primary: 291.1 68.6% 51.2%;
+}
+
+.theme-violet {
+  --primary: 262.1 83.3% 57.8%;
+}
+
+.theme-indigo {
+  --primary: 243.8 90.1% 59.4%;
+}
+
+.theme-blue {
+  --primary: 221.2 83.2% 53.3%;
+}
+
+.theme-sky {
+  --primary: 206.1 89.4% 50.8%;
+}
+
+.theme-cyan {
+  --primary: 195.1 93.4% 47.6%;
+}
+
+.theme-teal {
+  --primary: 172.1 80.5% 42.4%;
+}
+
+.theme-emerald {
+  --primary: 153.2 80.7% 43.1%;
+}
+
+.theme-green {
+  --primary: 139.7 75.8% 40.2%;
+}
+
+.theme-lime {
+  --primary: 90 98% 53%;
+}
+
+.theme-yellow {
+  --primary: 53.1 93.1% 52.7%;
+}
+
+.theme-amber {
+  --primary: 43.5 95.1% 53.7%;
+}
+
+.theme-orange {
+  --primary: 34.9 97.2% 54.7%;
+}
+
+.theme-red {
+  --primary: 0 84.2% 60.2%;
+}
