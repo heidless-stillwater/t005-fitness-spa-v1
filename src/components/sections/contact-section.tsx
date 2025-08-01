@@ -1,10 +1,9 @@
 "use client";
 
-import { useFormState } from "react-dom";
+import { useActionState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { submitContactForm } from "@/app/actions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,7 +25,7 @@ type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 export default function ContactSection() {
   const { toast } = useToast();
-  const [state, formAction] = useFormState(submitContactForm, { success: false, message: "" });
+  const [state, formAction] = useActionState(submitContactForm, { success: false, message: "" });
   
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
