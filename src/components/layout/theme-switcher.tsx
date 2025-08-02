@@ -12,7 +12,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useTheme } from '@/hooks/use-theme';
+import { useTheme } from '@/components/layout/theme-provider';
 import { Check, Moon, Palette, Sun, type LucideIcon } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Switch } from '../ui/switch';
