@@ -62,27 +62,29 @@ export const ThemeContextProvider = ({
       localStorage.setItem('theme', JSON.stringify(state));
       setThemeState(state);
     } catch (error) {
-      console.error("Failed to save theme to localStorage", error);
+      console.error('Failed to save theme to localStorage', error);
     }
   }, []);
 
   const setTheme = useCallback(
     (themeName: string) => {
-      if (themeState) {
-        saveState({ ...themeState, themeName });
-      }
+      setThemeState(prevState => ({ ...prevState!, themeName }));
     },
-    [themeState, saveState]
+    []
   );
 
   const setMode = useCallback(
     (mode: ThemeMode) => {
-      if (themeState) {
-        saveState({ ...themeState, mode });
-      }
+      setThemeState(prevState => ({ ...prevState!, mode }));
     },
-    [themeState, saveState]
+    []
   );
+  
+  useEffect(() => {
+    if (themeState) {
+        saveState(themeState);
+    }
+  }, [themeState, saveState]);
 
   if (!themeState) {
     return null; // or a loading spinner
@@ -93,9 +95,7 @@ export const ThemeContextProvider = ({
     appThemes['Elevate Fitness'];
 
   return (
-    <ThemeContext.Provider
-      value={{ ...themeState, theme: currentTheme, setTheme, setMode }}
-    >
+    <ThemeContext.Provider value={{ ...themeState, theme: currentTheme, setTheme, setMode }}>
       {children}
     </ThemeContext.Provider>
   );
