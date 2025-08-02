@@ -68,23 +68,25 @@ export const ThemeContextProvider = ({
 
   const setTheme = useCallback(
     (themeName: string) => {
-      setThemeState(prevState => ({ ...prevState!, themeName }));
+      setThemeState(prevState => {
+        const newState = { ...prevState!, themeName };
+        saveState(newState);
+        return newState;
+      });
     },
-    []
+    [saveState]
   );
 
   const setMode = useCallback(
     (mode: ThemeMode) => {
-      setThemeState(prevState => ({ ...prevState!, mode }));
+      setThemeState(prevState => {
+        const newState = { ...prevState!, mode };
+        saveState(newState);
+        return newState;
+      });
     },
-    []
+    [saveState]
   );
-  
-  useEffect(() => {
-    if (themeState) {
-        saveState(themeState);
-    }
-  }, [themeState, saveState]);
 
   if (!themeState) {
     return null; // or a loading spinner
@@ -95,7 +97,9 @@ export const ThemeContextProvider = ({
     appThemes['Elevate Fitness'];
 
   return (
-    <ThemeContext.Provider value={{ ...themeState, theme: currentTheme, setTheme, setMode }}>
+    <ThemeContext.Provider
+      value={{ ...themeState, theme: currentTheme, setTheme, setMode }}
+    >
       {children}
     </ThemeContext.Provider>
   );
