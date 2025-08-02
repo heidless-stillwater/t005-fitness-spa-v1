@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/s
 import { Menu, Phone } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { cn } from "@/lib/utils";
+import { ThemeSwitcher } from "@/components/layout/theme-switcher";
 
 const navLinks = [
   { name: "About", href: "#about" },
@@ -61,6 +62,7 @@ export default function Header() {
           <Button asChild variant="secondary">
             <Link href="#contact">Start Here</Link>
           </Button>
+          <ThemeSwitcher />
         </div>
         <Sheet>
           <SheetTrigger asChild>
@@ -98,6 +100,7 @@ export default function Header() {
                         <Link href="#contact">Start Here</Link>
                     </SheetClose>
                 </Button>
+                <ThemeSwitcher />
               </div>
             </div>
           </SheetContent>
