@@ -69,7 +69,8 @@ export const ThemeContextProvider = ({
   const setTheme = useCallback(
     (themeName: string) => {
       setThemeState(prevState => {
-        const newState = { ...prevState!, themeName };
+        if (!prevState) return null;
+        const newState = { ...prevState, themeName };
         saveState(newState);
         return newState;
       });
@@ -80,7 +81,8 @@ export const ThemeContextProvider = ({
   const setMode = useCallback(
     (mode: ThemeMode) => {
       setThemeState(prevState => {
-        const newState = { ...prevState!, mode };
+        if (!prevState) return null;
+        const newState = { ...prevState, mode };
         saveState(newState);
         return newState;
       });
